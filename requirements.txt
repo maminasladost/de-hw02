@@ -1,0 +1,4 @@
+notebook
+pandas
+psycopg[binary]
+python-dotenv

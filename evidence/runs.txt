@@ -1,0 +1,17 @@
+DAG: items_etl
+на вход идут: data/items.csv
+
+Запуск                         batch_id   Статус    Строк STG   Строк ODS   Уникальных item_id в ODS
+hw02_point3_batch1                    1   success          25          25                         25
+hw02_point4_batch2                    2   success          50          50                         50
+hw02_point4_batch2_repeat             2   success          50          50                         50
+
+Сверка при первом запуске пакета 2 и после его повтора:
+STG: в каждом пакете по 25 строк. Все значения до и после повтора совпали.
+ODS: все 50 объявлений совпали с CSV по item_id, user_id, microcategory_id и price.
+После повтора значения всех четырёх полей остались прежними.
+
+Фрагменты логов hw02_point4_batch2, попытка 1
+2026-12-08 22:11:38.019134  load_stg    Done. Returned value was: None
+2026-12-08 22:11:39.051210  update_ods  Done. Returned value was: None
+2026-12-08 22:11:40.113944  check_ods   Done. Returned value was: None
